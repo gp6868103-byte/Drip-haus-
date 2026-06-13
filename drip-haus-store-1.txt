@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DRIP HAUS — Men's Modern Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0D0D0D;
+  --ink2:#161616;
+  --ink3:#1F1F1F;
+  --white:#F8F8F6;
+  --accent:#E8C547;
+  --accent2:#F5D76E;
+  --red:#E84040;
+  --muted:#888;
+  --border:#2A2A2A;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--ink);color:var(--white);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* ── MARQUEE ── */
+.marquee-bar{
+  background:var(--accent);color:#000;
+  font-size:.72rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  padding:.55rem 0;overflow:hidden;white-space:nowrap;
+}
+.marquee-track{
+  display:inline-block;
+  animation:marquee 18s linear infinite;
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(13,13,13,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;padding:1.1rem 5vw;gap:1rem;
+}
+.nav-left{display:flex;gap:2rem}
+.nav-left a,.nav-right a{
+  color:var(--muted);font-size:.78rem;letter-spacing:1.5px;
+  text-transform:uppercase;text-decoration:none;
+  transition:color .2s;
+}
+.nav-left a:hover,.nav-right a:hover{color:var(--white)}
+.brand{
+  font-family:'Bebas Neue',sans-serif;font-size:1.8rem;
+  letter-spacing:4px;color:var(--white);text-align:center;
+  text-decoration:none;
+}
+.brand span{color:var(--accent)}
+.nav-right{display:flex;gap:2rem;justify-content:flex-end;align-items:center}
+.cart-btn{
+  background:var(--accent);color:#000;
+  font-size:.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  padding:.5rem 1.2rem;border-radius:2px;text-decoration:none;
+  transition:background .2s,transform .2s;
+}
+.cart-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  min-height:90vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;overflow:hidden;
+  position:relative;
+}
+.hero-left{
+  background:var(--ink2);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:5rem 5vw 5rem;
+  position:relative;overflow:hidden;
+}
+.hero-left::before{
+  content:'DRIP';
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22vw;color:rgba(255,255,255,0.025);
+  position:absolute;top:-2rem;left:-2rem;line-height:1;
+  pointer-events:none;
+}
+.hero-season{
+  font-size:.68rem;letter-spacing:5px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.hero-season::before{content:'';display:block;width:30px;height:1px;background:var(--accent)}
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4rem,8vw,7rem);
+  line-height:.95;letter-spacing:2px;
+  color:var(--white);margin-bottom:1.5rem;
+}
+.hero-h1 em{
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:clamp(3rem,6vw,5rem);
+  color:var(--accent);display:block;
+}
+.hero-sub{
+  color:var(--muted);font-size:.92rem;line-height:1.8;
+  max-width:380px;margin-bottom:3rem;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--accent);color:#000;
+  font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:.9rem 2.4rem;border-radius:2px;text-decoration:none;
+  transition:transform .3s,box-shadow .3s;
+  box-shadow:0 4px 20px rgba(232,197,71,0.3);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(232,197,71,0.45)}
+.btn-ghost{
+  border:1px solid var(--border);color:var(--white);
+  font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+  padding:.9rem 2.4rem;border-radius:2px;text-decoration:none;
+  transition:border-color .3s,transform .3s;
+}
+.btn-ghost:hover{border-color:var(--accent);transform:translateY(-3px)}
+
+/* hero right — visual grid */
+.hero-right{
+  display:grid;grid-template-rows:1fr 1fr;
+  background:var(--ink3);
+}
+.hero-img-top,.hero-img-bot{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-img-top{border-bottom:1px solid var(--border)}
+.dummy-model{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.5rem;
+}
+.model-figure{
+  font-size:8rem;opacity:.15;
+  filter:grayscale(1);
+}
+.model-label{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;letter-spacing:4px;color:var(--muted);
+  text-transform:uppercase;
+}
+.badge-new{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:var(--red);color:#fff;
+  font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:.35rem .8rem;border-radius:2px;
+}
+.badge-hot{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:var(--accent);color:#000;
+  font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:.35rem .8rem;border-radius:2px;
+}
+
+/* ── TRUST BAR ── */
+.trust-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--ink2);
+}
+.trust-item{
+  padding:1.8rem 1rem;text-align:center;
+  border-right:1px solid var(--border);
+  transition:background .3s;
+}
+.trust-item:last-child{border-right:none}
+.trust-item:hover{background:rgba(232,197,71,0.04)}
+.trust-icon{font-size:1.4rem;margin-bottom:.4rem}
+.trust-label{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ── SECTION BASE ── */
+.sec{padding:6rem 5vw}
+.sec-alt{background:var(--ink2)}
+.sec-head{margin-bottom:3.5rem}
+.sec-eyebrow{
+  font-size:.68rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.8rem;
+}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,5vw,4rem);
+  letter-spacing:2px;color:var(--white);line-height:1;
+}
+.sec-title span{color:var(--accent)}
+
+/* ── PRODUCT GRID ── */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;
+}
+.product-card{
+  background:var(--ink3);
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+  transition:transform .4s,border-color .4s,box-shadow .4s;
+  cursor:pointer;
+  position:relative;
+}
+.product-card:hover{
+  transform:translateY(-8px) perspective(600px) rotateX(2deg);
+  border-color:rgba(232,197,71,0.35);
+  box-shadow:0 20px 50px rgba(0,0,0,0.5),0 0 30px rgba(232,197,71,0.08);
+}
+.product-img{
+  height:260px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--ink2);
+  font-size:5rem;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+  transition:background .3s;
+}
+.product-card:hover .product-img{background:#1a1a1a}
+.product-badge{
+  position:absolute;top:.8rem;left:.8rem;
+  font-size:.6rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  padding:.25rem .6rem;border-radius:2px;
+}
+.badge-sale{background:var(--red);color:#fff}
+.badge-new2{background:var(--accent);color:#000}
+.badge-ltd{background:#333;color:var(--muted);border:1px solid #444}
+.quick-add{
+  position:absolute;bottom:0;left:0;right:0;
+  background:var(--accent);color:#000;
+  font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  text-align:center;padding:.7rem;
+  transform:translateY(100%);transition:transform .3s;
+}
+.product-card:hover .quick-add{transform:translateY(0)}
+.product-info{padding:1.2rem}
+.product-brand{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.product-name{font-size:.95rem;font-weight:500;color:var(--white);margin-bottom:.6rem}
+.product-price{display:flex;align-items:center;gap:.6rem}
+.price-now{font-size:1.1rem;font-weight:600;color:var(--accent)}
+.price-old{font-size:.82rem;color:var(--muted);text-decoration:line-through}
+.price-save{font-size:.65rem;color:var(--red);font-weight:500}
+.product-sizes{
+  display:flex;gap:.4rem;margin-top:.8rem;flex-wrap:wrap;
+}
+.size-chip{
+  border:1px solid var(--border);
+  color:var(--muted);font-size:.65rem;letter-spacing:1px;
+  padding:.2rem .5rem;border-radius:2px;
+  transition:border-color .2s,color .2s;cursor:pointer;
+}
+.size-chip:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── CATEGORIES ── */
+.cat-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.cat-card{
+  background:var(--ink3);border:1px solid var(--border);
+  border-radius:4px;padding:3rem 2rem;
+  display:flex;flex-direction:column;align-items:flex-start;
+  gap:.8rem;cursor:pointer;
+  transition:border-color .3s,transform .3s,background .3s;
+  position:relative;overflow:hidden;
+}
+.cat-card::after{
+  content:'→';
+  position:absolute;bottom:2rem;right:2rem;
+  font-size:1.5rem;color:var(--border);
+  transition:color .3s,transform .3s;
+}
+.cat-card:hover::after{color:var(--accent);transform:translateX(4px)}
+.cat-card:hover{
+  border-color:rgba(232,197,71,0.3);
+  background:rgba(232,197,71,0.03);
+  transform:translateY(-4px);
+}
+.cat-icon{font-size:2.5rem}
+.cat-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;letter-spacing:2px;color:var(--white);
+}
+.cat-count{font-size:.75rem;color:var(--muted);letter-spacing:1px}
+
+/* ── FEATURED BANNER ── */
+.feature-banner{
+  background:var(--ink3);
+  border:1px solid var(--border);
+  border-radius:4px;
+  display:grid;grid-template-columns:1fr 1fr;
+  overflow:hidden;min-height:400px;
+}
+.banner-left{
+  padding:4rem;display:flex;flex-direction:column;justify-content:center;
+}
+.banner-tag{
+  display:inline-block;
+  background:rgba(232,197,71,0.15);border:1px solid rgba(232,197,71,0.3);
+  color:var(--accent);font-size:.65rem;letter-spacing:3px;text-transform:uppercase;
+  padding:.35rem .9rem;border-radius:100px;margin-bottom:2rem;
+}
+.banner-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.5rem;letter-spacing:2px;line-height:1;
+  color:var(--white);margin-bottom:1rem;
+}
+.banner-title em{color:var(--accent);font-style:normal}
+.banner-desc{color:var(--muted);line-height:1.8;font-size:.9rem;margin-bottom:2.5rem;max-width:340px}
+.banner-right{
+  background:var(--ink2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10rem;
+  border-left:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.banner-right::before{
+  content:'SS25';
+  font-family:'Bebas Neue',sans-serif;
+  font-size:8rem;color:rgba(255,255,255,0.03);
+  position:absolute;bottom:-1rem;right:-1rem;
+  letter-spacing:4px;
+}
+
+/* ── REVIEWS ── */
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.review-card{
+  background:var(--ink3);border:1px solid var(--border);
+  border-radius:4px;padding:2rem;
+  transition:border-color .3s,transform .3s;
+}
+.review-card:hover{border-color:rgba(232,197,71,0.25);transform:translateY(-3px)}
+.review-stars{color:var(--accent);font-size:1rem;letter-spacing:2px;margin-bottom:1rem}
+.review-text{color:var(--muted);font-size:.88rem;line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:.8rem}
+.reviewer-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--ink2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.reviewer-name{font-size:.82rem;font-weight:500;color:var(--white)}
+.reviewer-loc{font-size:.7rem;color:var(--muted)}
+
+/* ── NEWSLETTER ── */
+.newsletter{
+  background:linear-gradient(135deg,var(--ink2),var(--ink3));
+  border-top:1px solid var(--border);
+  padding:5rem 5vw;text-align:center;
+}
+.nl-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,5vw,4rem);
+  letter-spacing:2px;margin-bottom:1rem;
+}
+.nl-title span{color:var(--accent)}
+.nl-sub{color:var(--muted);font-size:.92rem;margin-bottom:2.5rem}
+.nl-form{
+  display:flex;max-width:480px;margin:0 auto;gap:.8rem;
+}
+.nl-input{
+  flex:1;background:var(--ink);border:1px solid var(--border);
+  color:var(--white);padding:.9rem 1.4rem;border-radius:2px;
+  font-family:'Inter',sans-serif;font-size:.9rem;outline:none;
+  transition:border-color .3s;
+}
+.nl-input:focus{border-color:var(--accent)}
+.nl-btn{
+  background:var(--accent);color:#000;
+  font-weight:600;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;
+  padding:.9rem 1.8rem;border:none;border-radius:2px;cursor:pointer;
+  white-space:nowrap;transition:background .2s,transform .2s;
+}
+.nl-btn:hover{background:var(--accent2);transform:translateY(-2px)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);border-top:1px solid var(--border);
+  padding:4rem 5vw 2rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;letter-spacing:4px;margin-bottom:1rem;
+}
+.footer-brand-name span{color:var(--accent)}
+.footer-tagline{color:var(--muted);font-size:.85rem;line-height:1.8;max-width:260px}
+.footer-col h4{
+  font-size:.68rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--white);margin-bottom:1.2rem;
+}
+.footer-col a{
+  display:block;color:var(--muted);font-size:.85rem;
+  text-decoration:none;margin-bottom:.6rem;
+  transition:color .2s;
+}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{color:var(--muted);font-size:.78rem}
+.footer-copy span{color:var(--accent)}
+.pay-icons{display:flex;gap:.6rem;align-items:center}
+.pay-badge{
+  background:var(--ink3);border:1px solid var(--border);
+  border-radius:3px;padding:.3rem .6rem;
+  font-size:.65rem;letter-spacing:1px;color:var(--muted);
+}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .trust-bar{grid-template-columns:1fr 1fr}
+  .feature-banner{grid-template-columns:1fr}.banner-right{display:none}
+  nav{grid-template-columns:auto auto;}.nav-left{display:none}
+}
+@media(max-width:600px){
+  .product-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr}
+  .nl-form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <span class="marquee-track">
+    FREE SHIPPING ABOVE ₹999 &nbsp;·&nbsp; NEW ARRIVALS EVERY FRIDAY &nbsp;·&nbsp; USE CODE DRIP10 FOR 10% OFF &nbsp;·&nbsp; EASY 30-DAY RETURNS &nbsp;·&nbsp;
+    FREE SHIPPING ABOVE ₹999 &nbsp;·&nbsp; NEW ARRIVALS EVERY FRIDAY &nbsp;·&nbsp; USE CODE DRIP10 FOR 10% OFF &nbsp;·&nbsp; EASY 30-DAY RETURNS &nbsp;·&nbsp;
+  </span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a href="#">Shop</a>
+    <a href="#">Collections</a>
+    <a href="#">Lookbook</a>
+  </div>
+  <a href="#" class="brand">DRIP <span>HAUS</span></a>
+  <div class="nav-right">
+    <a href="#">Search</a>
+    <a href="#" class="cart-btn">Cart (0)</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-season">Summer Collection 2025</p>
+    <h1 class="hero-h1">Dress<br/>Like You<br/><em>Mean It.</em></h1>
+    <p class="hero-sub">Bold cuts. Clean fits. Street-ready styles for the modern man who knows what he wants.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#collections" class="btn-ghost">View Lookbook</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-top">
+      <div class="dummy-model">
+        <div class="model-figure">👕</div>
+        <div class="model-label">Summer Fits</div>
+      </div>
+      <span class="badge-new">New Drop</span>
+    </div>
+    <div class="hero-img-bot">
+      <div class="dummy-model">
+        <div class="model-figure">🧥</div>
+        <div class="model-label">Premium Jackets</div>
+      </div>
+      <span class="badge-hot">🔥 Hot</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar reveal">
+  <div class="trust-item">
+    <div class="trust-icon">🚚</div>
+    <div class="trust-label">Free Shipping ₹999+</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">↩️</div>
+    <div class="trust-label">30-Day Returns</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🔒</div>
+    <div class="trust-label">Secure Payments</div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">⭐</div>
+    <div class="trust-label">4.8★ Rated Store</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="sec" id="products">
+  <div class="sec-head reveal">
+    <p class="sec-eyebrow">Fresh Drops</p>
+    <h2 class="sec-title">New <span>Arrivals</span></h2>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card reveal d1">
+      <div class="product-img">
+        👕
+        <span class="product-badge badge-new2">New</span>
+        <div class="quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Drip Haus Essentials</div>
+        <div class="product-name">Oversized Street Tee</div>
+        <div class="product-price">
+          <span class="price-now">₹799</span>
+          <span class="price-old">₹1199</span>
+          <span class="price-save">Save 33%</span>
+        </div>
+        <div class="product-sizes">
+          <span class="size-chip">S</span><span class="size-chip">M</span>
+          <span class="size-chip">L</span><span class="size-chip">XL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal d2">
+      <div class="product-img">
+        🧥
+        <span class="product-badge badge-sale">Sale</span>
+        <div class="quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Drip Haus Premium</div>
+        <div class="product-name">Bomber Jacket — Olive</div>
+        <div class="product-price">
+          <span class="price-now">₹2,499</span>
+          <span class="price-old">₹3,999</span>
+          <span class="price-save">Save 38%</span>
+        </div>
+        <div class="product-sizes">
+          <span class="size-chip">M</span><span class="size-chip">L</span>
+          <span class="size-chip">XL</span><span class="size-chip">XXL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal d3">
+      <div class="product-img">
+        👖
+        <span class="product-badge badge-ltd">Limited</span>
+        <div class="quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Drip Haus Denim</div>
+        <div class="product-name">Slim Cargo Pants</div>
+        <div class="product-price">
+          <span class="price-now">₹1,699</span>
+        </div>
+        <div class="product-sizes">
+          <span class="size-chip">28</span><span class="size-chip">30</span>
+          <span class="size-chip">32</span><span class="size-chip">34</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal d1">
+      <div class="product-img">
+        👟
+        <span class="product-badge badge-new2">Hot</span>
+        <div class="quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Drip Haus Footwear</div>
+        <div class="product-name">Low-Top Canvas Sneakers</div>
+        <div class="product-price">
+          <span class="price-now">₹1,299</span>
+          <span class="price-old">₹1,899</span>
+          <span class="price-save">Save 32%</span>
+        </div>
+        <div class="product-sizes">
+          <span class="size-chip">40</span><span class="size-chip">41</span>
+          <span class="size-chip">42</span><span class="size-chip">43</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="sec sec-alt" id="collections">
+  <div class="sec-head reveal">
+    <p class="sec-eyebrow">Browse by Category</p>
+    <h2 class="sec-title">Shop <span>Collections</span></h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card reveal d1">
+      <div class="cat-icon">👕</div>
+      <div class="cat-name">Tops & Tees</div>
+      <div class="cat-count">48 Products</div>
+    </div>
+    <div class="cat-card reveal d2">
+      <div class="cat-icon">🧥</div>
+      <div class="cat-name">Outerwear</div>
+      <div class="cat-count">22 Products</div>
+    </div>
+    <div class="cat-card reveal d3">
+      <div class="cat-icon">👖</div>
+      <div class="cat-name">Bottoms</div>
+      <div class="cat-count">35 Products</div>
+    </div>
+    <div class="cat-card reveal d1">
+      <div class="cat-icon">👟</div>
+      <div class="cat-name">Footwear</div>
+      <div class="cat-count">19 Products</div>
+    </div>
+    <div class="cat-card reveal d2">
+      <div class="cat-icon">🧢</div>
+      <div class="cat-name">Accessories</div>
+      <div class="cat-count">31 Products</div>
+    </div>
+    <div class="cat-card reveal d3">
+      <div class="cat-icon">🎽</div>
+      <div class="cat-name">Activewear</div>
+      <div class="cat-count">14 Products</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE BANNER -->
+<section class="sec">
+  <div class="feature-banner reveal">
+    <div class="banner-left">
+      <span class="banner-tag">🔥 Limited Edition</span>
+      <h2 class="banner-title">THE <em>DRIP</em><br/>SIGNATURE<br/>COLLECTION</h2>
+      <p class="banner-desc">Our most premium line yet. Handpicked fabrics, razor-sharp cuts, and a fit that speaks before you do.</p>
+      <a href="#" class="btn-primary">Explore Collection</a>
+    </div>
+    <div class="banner-right">
+      🌟
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec sec-alt">
+  <div class="sec-head reveal">
+    <p class="sec-eyebrow">Customer Love</p>
+    <h2 class="sec-title">What They're <span>Saying</span></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal d1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Quality is insane for this price. The bomber jacket gets compliments every time. Drip Haus is my go-to now."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👤</div>
+        <div>
+          <div class="reviewer-name">Rohan M.</div>
+          <div class="reviewer-loc">Mumbai, Maharashtra</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal d2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ordered the cargo pants — delivery was fast and packaging was on point. Fit is perfect, will definitely order again."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👤</div>
+        <div>
+          <div class="reviewer-name">Arjun K.</div>
+          <div class="reviewer-loc">Delhi, NCR</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal d3">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Clean store, great products. The oversized tees are exactly what I was looking for. Sizing is accurate too."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👤</div>
+        <div>
+          <div class="reviewer-name">Vikram S.</div>
+          <div class="reviewer-loc">Bangalore, Karnataka</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter reveal">
+  <h2 class="nl-title">GET THE <span>DRIP</span> FIRST</h2>
+  <p class="nl-sub">Subscribe for early access to drops, exclusive deals & style guides.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com"/>
+    <button class="nl-btn" onclick="this.textContent='✓ Subscribed!'">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">DRIP <span>HAUS</span></div>
+      <p class="footer-tagline">Premium men's fashion for the modern Indian man. Bold fits, clean style, real drip.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">New Arrivals</a>
+      <a href="#">Tops & Tees</a>
+      <a href="#">Outerwear</a>
+      <a href="#">Bottoms</a>
+      <a href="#">Footwear</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Size Guide</a>
+      <a href="#">Track Order</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <span>Drip Haus</span>. All rights reserved.</p>
+    <div class="pay-icons">
+      <span class="pay-badge">UPI</span>
+      <span class="pay-badge">Visa</span>
+      <span class="pay-badge">Mastercard</span>
+      <span class="pay-badge">COD</span>
+      <span class="pay-badge">EMI</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis') });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// 3D tilt on product cards
+document.querySelectorAll('.product-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(600px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-8px)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = '' });
+});
+
+// Size chip toggle
+document.querySelectorAll('.size-chip').forEach(chip => {
+  chip.addEventListener('click', function(e) {
+    e.stopPropagation();
+    const siblings = this.parentElement.querySelectorAll('.size-chip');
+    siblings.forEach(s => s.style.cssText = '');
+    this.style.borderColor = 'var(--accent)';
+    this.style.color = 'var(--accent)';
+    this.style.background = 'rgba(232,197,71,0.1)';
+  });
+});
+
+// Newsletter
+document.querySelector('.nl-btn').addEventListener('click', function() {
+  const inp = document.querySelector('.nl-input');
+  if(inp.value) { this.textContent = '✓ Subscribed!'; inp.value = ''; }
+});
+</script>
+</body>
+</html>
